@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-031827-ADDD-ErdosConsecutiveProductQuotientsRepresentIntegersAboveOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "23a6f2013e88b40df89311da06911e02bc7ae51873cf3c24c6eb5181da69db2f",
+      "source": {
+        "revision": "9ac0ba844d96f6fc9073c16a3ac0d35c01fe2e28",
+        "path": "README.md",
+        "sha256": "88bd303ac95b31f6a91f79e4cdcc47c9873d47c204aadf80d2a812fc94f4fe1a",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 3, printed page 78, the paragraph beginning “To end this section”, the question asking whether the quotient can equal every integer greater than one.",
+        "prior_credit": "Paul Erdős posed the question. The Formal Conjectures authors supplied the pinned Lean formulation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can every integer $N \\ge 2$ be written as the ratio of the products of two disjoint blocks of consecutive positive integers of the same length, each containing at least two terms? The later block supplies the numerator in the identity\n\n$$N=\\frac{\\prod_{i=1}^{k}(m+i)}{\\prod_{i=1}^{k}(n+i)}.$$",
+          "title": "Integer Representations by Ratios of Products of Consecutive Integers (Erdős Problem 686)",
+          "value": "A closed proposition makes explicit which integers must be represented and which pairs of blocks count as witnesses. A proof would give a representation for every eligible integer. A disproof would show that such representations fail for some eligible integer."
+        },
+        "zh": {
+          "statement": "每个整数 $N \\ge 2$ 都能表示为两段连续正整数各自的乘积之比吗？两段互不重叠、长度相同，而且各含至少两项。以起点较大的那段的乘积为分子，要求\n\n$$N=\\frac{\\prod_{i=1}^{k}(m+i)}{\\prod_{i=1}^{k}(n+i)}.$$",
+          "title": "连续整数乘积之比的整数表示（Erdős 第 686 题）",
+          "value": "这一形式化明确了必须表示的整数范围，以及两段连续正整数满足哪些条件才构成有效表示。证明将确立所有符合范围的整数都能表示，否证将确立其中至少有一个整数无法这样表示。"
+        }
+      }
+    }
+  }
 }
