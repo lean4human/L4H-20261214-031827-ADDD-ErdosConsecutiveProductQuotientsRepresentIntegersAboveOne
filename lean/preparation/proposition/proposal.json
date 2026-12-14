@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can every integer $N \\ge 2$ be written",
+      "id": "integer-domain",
+      "lean_fragment": "∀ N : ℕ, 2 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两段互不重叠、长度相同，而且各含至少两项。",
+      "id": "common-length",
+      "lean_fragment": "∃ k : ℕ, 2 ≤ k ∧\n    ∃ n m : ℕ, n + k ≤ m ∧\n      (N : ℚ) =\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => m + i)) : ℚ) /\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => n + i)) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The offsets $n$ and $m$ are nonnegative integers.",
+      "id": "natural-offsets",
+      "lean_fragment": "∃ n m : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "要求 $m \\ge n+k$，因此两段互不重叠，也可以恰好相邻。",
+      "id": "block-separation",
+      "lean_fragment": "n + k ≤ m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$N=\\frac{\\prod_{i=1}^{k}(m+i)}{\\prod_{i=1}^{k}(n+i)}.$$",
+      "id": "exact-quotient",
+      "lean_fragment": "(N : ℚ) =\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => m + i)) : ℚ) /\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => n + i)) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个整数 $N \\ge 2$ 都能表示为两段连续正整数各自的乘积之比吗？",
+      "id": "proof-directions",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\n∀ N : ℕ, 2 ≤ N →\n  ∃ k : ℕ, 2 ≤ k ∧\n    ∃ n m : ℕ, n + k ≤ m ∧\n      (N : ℚ) =\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => m + i)) : ℚ) /\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => n + i)) : ℚ)\n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-724676cafdc9b3f0178c180cb92e71ed5d7a41ad",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the answer to the universal question a closed proposition. A proof establishes a representation for every eligible integer. A disproof shows that some eligible integer has no representation for any allowed length or pair of positions.",
+      "credit": "Paul Erdős posed the question in his 1979 Acta paper. The Formal Conjectures authors supplied the pinned Lean formulation and recorded results for narrower cases. The Erdős Problems index lists the question as number 686.",
+      "motivation": "Erdős asks which integers can arise as exact ratios of products of consecutive positive integers. The two blocks have the same length and no shared terms, yet their length and positions can vary with the integer being represented.",
+      "statement": "Can every integer $N \\ge 2$ be written as the ratio of the products of two disjoint blocks of consecutive positive integers of the same length, each containing at least two terms? The later block supplies the numerator in the identity\n\n$$N=\\frac{\\prod_{i=1}^{k}(m+i)}{\\prod_{i=1}^{k}(n+i)}.$$",
+      "title": "Integer Representations by Ratios of Products of Consecutive Integers (Erdős Problem 686)"
+    },
+    "zh": {
+      "contribution": "Lean 目标把全称表示问题写成一个闭合命题。证明会确立每个符合范围的整数都有表示。否证会确立某个符合范围的整数在所有允许的长度和位置下均无法表示。",
+      "credit": "Paul Erdős 在 1979 年的 Acta 论文中提出此问。Formal Conjectures 作者提供了固定版本的 Lean 表述及范围较窄的结果。Erdős Problems 索引将此问列为第 686 题。",
+      "motivation": "Erdős 询问两段连续正整数的乘积之比能否取遍大于一的整数。两段必须等长且互不重叠，而长度和位置可以随所要表示的整数改变。",
+      "statement": "每个整数 $N \\ge 2$ 都能表示为两段连续正整数各自的乘积之比吗？两段互不重叠、长度相同，而且各含至少两项。以起点较大的那段的乘积为分子，要求\n\n$$N=\\frac{\\prod_{i=1}^{k}(m+i)}{\\prod_{i=1}^{k}(n+i)}.$$",
+      "title": "连续整数乘积之比的整数表示（Erdős 第 686 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-031827-ADDD-ErdosConsecutiveProductQuotientsRepresentIntegersAboveOne",
+  "review_scope": {
+    "boundary_cases": "N=2 和 k=2 都包含在目标内。最低偏移量 n=0 的首因子为一。m=n+k 时后段首项比前段末项大一。m=n+k−1 时两段共享前段末项，不能作为见证。",
+    "correspondence": {
+      "conclusion": "对每个合格的 N，存在满足范围及分离条件的见证，使后段乘积除以前段乘积恰等于 N。全称式的否定要求某个合格的 N 对所有合法见证都失败。",
+      "correspondence": "原文的 I 对应题面的 N。双语公式都按从一到 k 的次序取乘积并以 m 段为分子。Lean 将固定上游的带界存在记号展开为存在量词和合取，交换分离不等式的书写两边。",
+      "definitions": "两段分别从 n+1 和 m+1 起，各包含由闭区间 1 至 k 指定的 k 项。冻结目标先在自然数中取乘积，然后转入有理数作精确除法。",
+      "hypotheses": "N 至少为二。见证 k 至少为二，n 和 m 是非负偏移量，且 m 至少等于 n+k。原文该商所用的不等式允许相邻。",
+      "reviewer": "site-review-VFoGCjCKgSMKahDm2ZsHUa8b8aITinFzk3XTBUAmvdU",
+      "scope": "本题覆盖原段第一项商问题的全部整数。随后固定 n 和 k 的问题独立，其原文未指定需要判定的性质。上游非平方数与个别整数、长度的结果各有额外范围限制。",
+      "source_statement": "Paul Erdős 在 1979 年 Acta Mathematica Academiae Scientiarum Hungaricae 第 33 卷第 1–2 期，第 3 节印刷页 78（PDF 第 8 页）定义商并问 α(m,n,k)=I 对每个整数 I>1 是否有解。https://users.renyi.hu/~p_erdos/1979-23.pdf#page=8"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，使用其自然数、有理数、闭区间和有限乘积。文本对照基准是固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos686.erdos_686。本站 elaboration 与证明验收由题仓 CI 提供。",
+    "domains": "N 由整数条件 I>1 限制在自然数 2 及以上。k、n、m 与乘积索引属于自然数。分式在有理数中比较，正分母也保证这与通常实数商的相等判定一致。",
+    "nonvacuity": "例如 N=2 时取 k=2、n=13、m=19，商为 420/210。取 k=2、n=0、m=2 则得到相邻区间的整数商 12/2。每个合法分母因子 n+i 至少为一。",
+    "preparer": "site-publication-724676cafdc9b3f0178c180cb92e71ed5d7a41ad",
+    "reviewer": "site-review-VFoGCjCKgSMKahDm2ZsHUa8b8aITinFzk3XTBUAmvdU",
+    "source_sha256": "4e120916bab1c842760b2364791c12dac3099517d97b9a09d9c6f432bc88e12d",
+    "target_digest": "23a6f2013e88b40df89311da06911e02bc7ae51873cf3c24c6eb5181da69db2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 3, printed page 78, the paragraph beginning “To end this section”, the question asking whether the quotient can equal every integer greater than one.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question. The Formal Conjectures authors supplied the pinned Lean formulation.",
+    "revision": "724676cafdc9b3f0178c180cb92e71ed5d7a41ad",
+    "sha256": "4e120916bab1c842760b2364791c12dac3099517d97b9a09d9c6f432bc88e12d"
+  },
+  "source_digest": "4e120916bab1c842760b2364791c12dac3099517d97b9a09d9c6f432bc88e12d",
+  "sources": {
+    "README.md": {
+      "sha256": "4e120916bab1c842760b2364791c12dac3099517d97b9a09d9c6f432bc88e12d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ N : ℕ, 2 ≤ N →\n  ∃ k : ℕ, 2 ≤ k ∧\n    ∃ n m : ℕ, n + k ≤ m ∧\n      (N : ℚ) =\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => m + i)) : ℚ) /\n        (↑(Finset.prod (Finset.Icc 1 k) (fun i => n + i)) : ℚ)\n)\n",
+    "state": "preparing",
+    "target_digest": "23a6f2013e88b40df89311da06911e02bc7ae51873cf3c24c6eb5181da69db2f"
+  },
+  "target_id": "proposition"
+}
