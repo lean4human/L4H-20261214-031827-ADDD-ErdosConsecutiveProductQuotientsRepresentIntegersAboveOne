@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=2 处必须给出实际见证。自然数零和一使蕴涵前件为假，原文 I>1 同样排除二者。",
+      "clause": "integer-domain",
+      "conclusion": "每个合格整数分别需要一个精确商表示，目标没有要求不同整数共用同一对区间。",
+      "definitions": "原文用 I 标记拟表示的整数，题面改记为 N。整数严格大于一与自然数至少为二覆盖同一取值范围。",
+      "dependencies": "该外层比较只使用自然数次序和命题蕴涵，未引入额外算术假设。固定上游声明第 40 行同样在二处起算。",
+      "hypotheses": "2 ≤ N 放在蕴涵左侧，逐个限制需要构造表示的输入。长度和分离条件另约束该输入的见证。",
+      "nonvacuity": "最小输入二已有例证，后段 20、21 的乘积 420 恰为前段 14、15 的乘积 210 的两倍。",
+      "quantifiers": "最外层对 N 全称量化，随后进入三项见证的存在量化，因此见证可以依赖 N。",
+      "scope_and_credit": "全体合格整数来自 Erdős 印本第 78 页。固定上游的非平方数声明加了条件，故只能覆盖其中一部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=2 的两项是偏移量加一和加二。k=0 或一的乘积即使碰巧产生目标值，也无法满足长度条件。",
+      "clause": "common-length",
+      "conclusion": "分子和分母各自使用同一闭区间的乘积，故等长条件落实在实际求值对象上。",
+      "definitions": "闭区间 Finset.Icc 1 k 包含从一到 k 的所有自然数索引。向每个索引加同一段偏移量后恰得 k 个连续项。",
+      "dependencies": "使用 Mathlib 的自然数闭区间与 Finset.prod。每个因子取一次，端点一与 k 都参与乘法。",
+      "hypotheses": "k 的下界是含等号的二。带界存在由 2 ≤ k 与其后的偏移见证合取表达。",
+      "nonvacuity": "取 k=2、n=0、m=2 得两段一至二及三至四，商等于六，验证最短允许长度能实例化。",
+      "quantifiers": "每个合格 N 可选一个自然数 k，随后选择 n 和 m。两段的所有因子共用这一个 k。",
+      "scope_and_credit": "原刊此问重申 k≥2。前一同素因子问题使用 k>2，冻结 Lean 的含等号下界对应商问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 让分母首项等于一，属于固定上游采用的自然数域。负偏移量会使首项失去正整数条件。",
+      "clause": "natural-offsets",
+      "conclusion": "任何来自目标的两段都由正整数构成，反过来正整数段的两个首项各减一便给出允许的偏移量。",
+      "definitions": "n 和 m 是首项减一。正整数段的首项至少为一，所以其偏移量恰可用自然数表示。",
+      "dependencies": "原刊该段未设 n≥1 的附加界。连续正整数段的解释以及固定上游第 40 行明确的自然数 n 支持该取域。",
+      "hypotheses": "偏移量由自然数类型约束，索引至少是一。分离条件进一步要求 m 至少达到 n+k。",
+      "nonvacuity": "偏移量零可实际取到。长度二时分母为一乘二，m=2 的分子为三乘四，分母仍为正。",
+      "quantifiers": "n 和 m 都在 N 与 k 之后存在量化，因而每个表示可同时选择分母和分子的位置。",
+      "scope_and_credit": "自然数偏移量是 Formal Conjectures 的固定表述。原刊的随后追问另外要求固定 n，本题仍逐个 N 选择 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n+k 时，前段末项之后的下一个整数就是后段首项。m=n+k−1 时，共享的项正是 n+k。",
+      "clause": "block-separation",
+      "conclusion": "分子所在的后段全部严格在分母所在的前段之后。两段无公共项，且允许中间无缺项。",
+      "definitions": "前段末项为 n+k，后段首项为 m+1。前者严格小于后者恰等价于自然数不等式 n+k≤m。",
+      "dependencies": "这里依赖自然数离散次序。原文写 m≥n+k，Lean 将完全相同的比较关系写为 n+k≤m。",
+      "hypotheses": "分离条件为含等号的下界。由于 k 至少为二，m 也必大于 n，后段位置由此确定。",
+      "nonvacuity": "任取自然数 n 及合法 k，都可取 m=n+k 构成相邻两段。n=0、k=2 时该构造给出整数商六。",
+      "quantifiers": "分离不等式在 n、m、k 的见证范围内成立，每个 N 所选的那一对区间都要满足它。",
+      "scope_and_credit": "区间顺序和可相邻边界源于原刊紧接 α 定义的不等式，也保留在固定上游主声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1、m=3、k=2 的商为 20/6，在有理数中不等于三。分式的句号是题面标点，KaTeX 将其排在分式之后。",
+      "clause": "exact-quotient",
+      "conclusion": "有理数等式要求商精确为 N。因分母非零，等价于分子恰好等于 N 乘分母，保持了原文的可解性问题。",
+      "definitions": "在自然数中分别对 m+i 和 n+i 求积，再把两个乘积以及 N 转入有理数。整数乘积在该转换下精确保留。",
+      "dependencies": "Mathlib 的自然数乘积、有理数强制转换与除法支撑这条等式。分母正性排除了零除的取值约定。",
+      "hypotheses": "由 n 为自然数且 i≥1，分母的每一因子至少为一，有限乘积为正。k≥2 和分离条件也在同一存在式内。",
+      "nonvacuity": "n=13、m=19、k=2 时两段乘积为 420 与 210，其有理数商确为二，实例展示转换没有损失整数值。",
+      "quantifiers": "等式在选好 N、k、n、m 后判定。分子与分母的索引分别遍历同一个有限闭区间。",
+      "scope_and_credit": "分子 m 段、分母 n 段和闭区间端点来自原刊 α 公式。双语公式与固定上游使用相同的分式方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "排除 N=4 在 k=2 时的表示仍留下 k≥3。给出 N=9 的表示只解决该整数，其他合格整数仍由全称量词覆盖。",
+      "clause": "proof-directions",
+      "conclusion": "本站接受 wishpool_solution 对原肯定命题的证明，或 wishpool_disproof 对同一命题否定的证明。两个方向分别回答原文问句的是与否。",
+      "definitions": "wishpool_target_prop 定义了原问的肯定命题。它没有自由参数，目标是否成立由同一个封闭命题及其否定来判定。",
+      "dependencies": "核对依据为冻结目标和原刊问句。本站准入、成立或不成立分别以适用的题仓 CI 与同次正式产物为据。",
+      "hypotheses": "反例仍需满足 N≥2，并排除所有 k≥2 和 n+k≤m 的自然数偏移见证。只选某个固定长度来排除会缩小范围。",
+      "nonvacuity": "合法输入和合法区间都能具体取到。非平方数部分已有固定声明，剩余平方数仍在本题的量词范围内。",
+      "quantifiers": "证明依次处理任意合格 N 并给出三项见证。在通常的经典否定下，否证须有一个合格 N，使每组合法 k、n、m 都不能给出所需商。",
+      "scope_and_credit": "Erdős 原问的全称命题完整保留。固定 n 和 k 的追问只在上游列作待形式化，所见固定特例均没有解决完整全称式。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e56f06282c0dcf5fa660e47875db2fbf0351337432bb1a03a719e043f89edc1",
+  "repository": "lean4human/L4H-20261214-031827-ADDD-ErdosConsecutiveProductQuotientsRepresentIntegersAboveOne",
+  "reviewer_operation": "site-review-VFoGCjCKgSMKahDm2ZsHUa8b8aITinFzk3XTBUAmvdU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定印本为 Paul Erdős 的 Some unconventional problems in number theory，Acta Mathematica Academiae Scientiarum Hungaricae 33（1–2），1979，71–80 页。核对了首页书目、PDF 摘要 a4703a104adcbbde0ed605c9ff81379adee8b7ceda3714ea455b5b68ae720dfd，以及 PDF 第 8 页的印刷页码 78。该页第 3 节以“To end this section”开头的段落先给出 α(m,n,k) 的分子与分母，再明确加上 k≥2、m≥n+k，并问“Is it true that α(m, n, k) = I is solvable for every integer I > 1?”。原段称这些为旧问题，1979 是可核实的印本年份，首次提出年份待考。1979 年的 Mathematics Magazine 与 Astérisque 同名文章是不同刊物上的作品。https://users.renyi.hu/~p_erdos/1979-23.pdf#page=8\n\n原问包含所有大于一的整数。紧接的“Now let n and k be fixed”只允许 m 变化，询问可以对所得整数集合说些什么，原文没有指定某一判断性质。相邻的最小公倍数问题和同素因子问题也各有自己的结论。后文转到素数间隔、筛法问题与定理 1 的证明。印本没有在本题位置或后文回答全称表示问题。管理详情的 kind 和 form 均为 open-question，research-paper、number-theory、erdos-problems 及作者 Paul Erdős 均与原文或索引吻合。\n\n从原始核读登记和逐题实现回执定位带摘要的扫描件及固定源码，逐字核对了修订 3 的管理详情、冻结仓库文件及其回读副本。固定上游 Git blob 为 276d09b51339e4ed37e76d1c38761cbfb80ae458。该文件第 39–42 行的 Erdos686.erdos_686 是带 sorry 的目标陈述，191–192 行把固定 n 和 k 的追问列为待形式化。第 128–189 行的 non_square 通过 Pell 方程处理非平方数并取 k=2，第 104–109 行给出 N=9 的正例，第 72–83 行只排除 N=4 且 k=2。第 93–96 行的 N=4 且 k=3 与平方数通案同样使用 sorry。排除一个或两个长度仍给其他长度留下可能，固定源码及所引资料未提供覆盖全目标的证明或否证。该文件头标记 Apache License 2.0，许可涵盖所核对的上游代码。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/686.lean#L39\n\n同版 content.references 的原文引文含 Paul Erdős、sourceYear=1979 和印本位置，引向 PDF 第 8 页。Formal Conjectures 引文指向固定提交及主声明，并列出追问位置。Erdős Problems 第 686 题引文标题和定位能够识别已归档索引正文，role 均未标为 written-proof 或 prior-solution，符合现有证据范围。第二条引文的可选字段 content.references[1].url 旧值为缺省，可补为 https://www.erdosproblems.com/686。权威原件是固定的 erdos-origins/686/page.html 中第 686 题的推荐自引格式和该快照的 request.json。https://www.erdosproblems.com/686\n\n两语题名、题面、假设和来源与修订 3 回读相符。用指定的 KaTeX 0.19.1 对两种语言的实际文本各严格渲染了题面 2 式与假设 5 式。关系符为大于等于，显示公式有一个分式，两侧各从 i=1 取积到 k，m 在分子而 n 在分母。两语公式原串和 MathML 结果逐项相等。冻结目标 SHA-256 与审核坐标一致。此结果交付来源审核。目标准入以对应维护 PR 固定提交的正式 CI 及同一运行尝试的准入与 elaboration 产物验收。本站成立或不成立由固定目标上的同向证明回执和题仓合并记录确认。",
+  "source_digest": "4e120916bab1c842760b2364791c12dac3099517d97b9a09d9c6f432bc88e12d",
+  "target_id": "proposition"
+}
